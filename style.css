@@ -1,37 +1,147 @@
 
+/* General Styles */
+
 body {
     background-color: #f4f7fb;
     font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+
+/* Navigation Bar */
+
+.navbar {
+    padding: 15px;
 }
 
 .navbar-brand {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: bold;
 }
 
-h2 {
+
+/* Hero Section */
+
+.hero-section {
+    background-color: #e7f1ff;
+    padding: 60px 15px;
+}
+
+.hero-section h1 {
     color: #0d6efd;
     font-weight: bold;
 }
 
-.card {
-    max-width: 600px;
+.hero-section p {
+    color: #555;
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+
+/* Section Cards */
+
+.section-card {
+    max-width: 650px;
     margin: auto;
     border: none;
-    border-radius: 12px;
+    border-radius: 15px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
-.form-control {
-    padding: 12px;
+h3 {
+    font-weight: bold;
+    color: #0d6efd;
 }
+
+
+/* Form Styles */
+
+.form-control,
+.form-select {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+}
+
+
+/* Button Styles */
 
 .btn {
     padding: 12px;
     font-weight: bold;
+    border-radius: 8px;
 }
 
-#results {
-    max-width: 600px;
-    margin: auto;
+
+/* Bus Cards */
+
+.bus-card {
+    background-color: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.bus-card h4 {
+    color: #0d6efd;
+    font-weight: bold;
+}
+
+.bus-details {
+    line-height: 2;
+}
+
+.price {
+    font-size: 22px;
+    color: #198754;
+    font-weight: bold;
+}
+
+
+/* Booking Section */
+
+#bookingSection {
+    margin-bottom: 40px;
+}
+
+/* Keep hidden sections hidden */
+[hidden] {
+    display: none !important;
+}
+
+
+/* Footer */
+
+footer {
+    background-color: #212529;
+    color: white;
+}
+
+
+/* Mobile Responsive */
+
+@media (max-width: 576px) {
+
+    .hero-section {
+        padding: 40px 15px;
+    }
+
+    .hero-section h1 {
+        font-size: 25px;
+    }
+
+    .section-card {
+        margin: 10px;
+    }
+
+    .bus-card {
+        padding: 15px;
+    }
 }

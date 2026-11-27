@@ -3,70 +3,188 @@
 <html lang="en">
 
 <head>
-    <title>Bus Ticket Booking System</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Bus Ticket Booking System</title>
+
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
     <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <nav class="navbar navbar-dark bg-primary">
         <div class="container">
             <a class="navbar-brand" href="#">Bus Ticket Booking</a>
         </div>
     </nav>
 
-    <!-- Welcome Section -->
-    <div class="container mt-5">
-
-        <div class="text-center mb-4">
+    <!-- Hero Section -->
+    <header class="hero-section text-center">
+        <div class="container">
             <h1>Welcome to Bus Ticket Booking</h1>
-            <p>Find and book your bus tickets easily</p>
+            <p>Find your bus and book your journey easily.</p>
         </div>
+    </header>
 
-        <!-- Search Form -->
-        <div class="card p-4">
+    <main class="container">
+
+        <!-- Bus Search Section -->
+        <section class="card p-4 section-card">
 
             <h3 class="text-center mb-4">Find Your Bus</h3>
 
             <form id="searchForm">
 
                 <div class="mb-3">
-                    <label class="form-label">From</label>
-                    <input type="text" class="form-control"
-                           id="from" placeholder="Enter starting location">
+                    <label class="form-label">From Location ID</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="fromLocation"
+                        placeholder="Enter starting location ID"
+                        min="1"
+                        required>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">To</label>
-                    <input type="text" class="form-control"
-                           id="to" placeholder="Enter destination">
+                    <label class="form-label">To Location ID</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="toLocation"
+                        placeholder="Enter destination location ID"
+                        min="1"
+                        required>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Travel Date</label>
-                    <input type="date" class="form-control"
-                           id="travelDate">
+                    <input
+                        type="date"
+                        class="form-control"
+                        id="travelDate"
+                        required>
                 </div>
 
-                <button type="submit" class="btn btn-primary w-100">
+                <button
+                    type="submit"
+                    class="btn btn-primary w-100"
+                    id="searchButton">
                     Search Buses
                 </button>
 
             </form>
 
-        </div>
+        </section>
 
         <!-- Search Results -->
-        <div id="results" class="mt-4"></div>
+        <section class="mt-5">
 
-    </div>
+            <h3 class="text-center mb-4">Available Buses</h3>
 
+            <div id="results"></div>
+
+        </section>
+
+        <!-- Booking Section -->
+        <section
+            class="card p-4 section-card mt-5"
+            id="bookingSection"
+            hidden>
+
+            <h3 class="text-center mb-4">Passenger Details</h3>
+
+            <form id="bookingForm">
+
+                <div class="mb-3">
+                    <label class="form-label">Customer ID</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="custId"
+                        min="1"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Schedule ID</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="scheduleId"
+                        min="1"
+                        readonly
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Passenger Name</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="passengerName"
+                        placeholder="Enter passenger name"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Age</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="age"
+                        min="1"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Gender</label>
+                    <select class="form-select" id="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Seat Number</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="seatNo"
+                        min="1"
+                        required>
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-success w-100"
+                    id="bookingButton">
+                    Confirm Booking
+                </button>
+
+            </form>
+
+            <div id="bookingMessage" class="mt-3"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center mt-5 p-4">
+        <p>Bus Ticket Booking System</p>
+        <p>© 2026 All Rights Reserved</p>
+    </footer>
+
+    <!-- JavaScript -->
     <script src="script.js"></script>
 
 </body>
